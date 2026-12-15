@@ -1,13 +1,16 @@
 import React from 'react'
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Foot from "../Components/landing/footer";
 import NavBar from "../Components/landing/navbar";
 import BoardConfig from '../Components/MatchBoard/BoardConfig';
 import '../css/Landing.css'
 
 const Landing = () => {
+    const navigate = useNavigate();
+
      const HandleSelection = () => {
         localStorage.setItem("BugTheme", "DB");
+        navigate("/controller");
     }
     return (
         <>
@@ -19,26 +22,41 @@ const Landing = () => {
                 <div className='content'>
                     <div className="instructions">
                         <div className='InstructionContent'>
-                            <p>
-                                Simple Smash Scorebugs provides a simple, download free, overlay solution for your Super Smash Bros ultimate Streams.
+                            <p className="landing-intro">
+                                Simple Smash Scorebugs provides a simple, download-free overlay solution for your Super Smash Bros. Ultimate streams.
                                 <br /><br />
-                                To get Started, check out one of our <Link to="/tutorials">turotial pages</Link> or click on one of the utilities below
+                                To get started, check out our <Link to="/tutorials">tutorial pages</Link> or choose one of the utilities below.
                             </p>
-                            <h3>Scorebug App</h3>
 
-                            <div className='InstructionContent'>
-                                <div className="themebuttons">
-                                    <Link to="/controller">
-                                        <button className="instructbutton" onClick={() => { HandleSelection(); }}>
-                                            Go To Scorebug Controller (See tutorials for setup info)
-                                        </button>
-                                    </Link>
+                            <section className="utility-card scorebug-card">
+                                <div className="utility-heading">
+                                    <span className="utility-kicker">Stream overlay</span>
+                                    <h3>Scorebug App</h3>
                                 </div>
-                            </div>
+                                <p>Open the controller to customize player names, scores, characters, and match details.</p>
+                                <button
+                                    className="scorebug-app-button"
+                                    type="button"
+                                    onClick={HandleSelection}
+                                >
+                                    <span className="scorebug-app-button-label">
+                                        <span>Scorebug App</span>
+                                        <span className="scorebug-app-button-detail">Open the scorekeeping controller</span>
+                                    </span>
+                                    <span className="scorebug-app-button-arrow" aria-hidden="true">&rarr;</span>
+                                </button>
+                            </section>
 
-                            <h3>LadderBoard</h3>
-                            <p>want to help players know who they play at your event? The Ladderboard is essentially a transit departures/arrivals board but for matches at your event. <br /> <br /> To get started sign in with start.gg, enter the bracket link or SLUG and then select an option to display</p>
-                            <BoardConfig></BoardConfig>
+                            <section className="utility-card ladderboard-card">
+                                <div className="utility-heading">
+                                    <span className="utility-kicker">In-Venue display</span>
+                                    <h3>Ladderboard</h3>
+                                </div>
+                                <p>
+                                    Help players know when and who they play. The Ladderboard works like an airport-departure board but for your event.
+                                </p>
+                                <BoardConfig></BoardConfig>
+                            </section>
 
                         </div>
                     </div>

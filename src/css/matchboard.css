@@ -15,7 +15,7 @@
 }
 
 .MBhead {
-  background-color: rgb(38, 5, 82);
+  background-color: yellow;
   color: black;
   margin: 0;
   width: 100%;
@@ -26,13 +26,7 @@
   font-size: x-large;
 }
 
-.MBhead h1 { 
-  background: linear-gradient(to bottom, #cf23cf, 
-          #ff6b08); 
-  -webkit-text-fill-color: transparent; 
-  -webkit-background-clip: text;
-  -webkit-text-stroke: 2px #eedd44;
-} 
+
 
 .MBfoot {
   background-color: black;

@@ -96,7 +96,6 @@ function MatchBoard() {
             // api call rate limit is 80 per 60 seconds. must average below 1.33 calls per second
             let data = await fetch_data();
             data = JSON.parse(data);
-            //console.log(data)
             let sets = data["event"]["sets"];
             setNumPages(data["event"]["sets"]["pageInfo"].totalPages);
 
@@ -109,7 +108,7 @@ function MatchBoard() {
                 setCurPage(CurPage + 1);
             }
 
-            // two que's, one for active and one for inactive. each time a match is removed from the active queue we preform a check to see if the matches status is still the same
+            // two q's, 1 for active and 1 for inactive. each time a match is removed from the active queue we preform a check to see if the matches status is still the same
             // this can likely be done with an sliding pointer for better space efficency 
             let AQ = []
             let n = sets["nodes"].length;
@@ -135,7 +134,7 @@ function MatchBoard() {
             // set the active queue: double checks if match is queued match is still active
             let i = 0;
             setIdle(prevIdle => {
-                let updatedIdle = [...prevIdle]; // Copy of the previous state
+                let updatedIdle = [...prevIdle];
         
                 while (i < m) {
                     let toADD = updatedIdle.shift(); // Remove the first element of the Idle queue
@@ -151,11 +150,7 @@ function MatchBoard() {
             });
 
             setActive(AQ);
-
-            // console.log(Active);
-            console.log(Idle);
-            // console.log("----------------------------------------------------------")
-
+            
             let rows = Active.map((item, i) => (
                 <tr key={i}>
                     <td className="stime">

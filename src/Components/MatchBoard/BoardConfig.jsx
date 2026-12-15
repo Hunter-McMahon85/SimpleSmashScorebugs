@@ -3,7 +3,6 @@ import oauthConfig from "../Controller/oauthConfig";
 import { Link } from "react-router-dom";
 
 function BoardConfig() {
-    const endpoint = "https://api.start.gg/gql/alpha"
     let Token = localStorage.getItem("access_token");
     const [Slug, setSlug] = useState("");
     const [LoginTXT, setLoginTXT] = useState("Login with Start.gg");
@@ -38,46 +37,48 @@ function BoardConfig() {
 
     return (
         <>
-
-            <div>
-                <button onClick={login}>{LoginTXT}</button>
-                <form>
-                    <br /><br />
-                    <label>Enter Event Slug:
+            <div className="ladderboard-config">
+                <button className="ladderboard-login" type="button" onClick={login}>
+                    {LoginTXT}
+                </button>
+                <form className="ladderboard-form" onSubmit={(event) => event.preventDefault()}>
+                    <label className="ladderboard-field">
+                        <span>Enter Event Slug</span>
                         <input
                             type="text"
                             value={Slug}
+                            placeholder="tournament/my-event/event/my-bracket"
                             onChange={(e) => setSlug(e.target.value)}
+                            required
                         />
                     </label>
-                    <br /><br />
-                    <label>
+                    <div className="ladderboard-actions">
                         <Link to="/MatchBoard">
-                            <button onClick={() => { submit(1); }}>
-                                Uncalled Matches
-                            </button>
-                        </Link>
-                        <Link to="/MatchBoard">
-                            <button onClick={() => { submit(6); }}>
+                            <button type="button" onClick={() => { submit(6); }}>
                                 Called Matches
                             </button>
                         </Link>
                         <Link to="/MatchBoard">
-                            <button onClick={() => { submit(2); }}>
+                            <button type="button" onClick={() => { submit(1); }}>
+                                Uncalled Matches
+                            </button>
+                        </Link>
+                        <Link to="/MatchBoard">
+                            <button type="button" onClick={() => { submit(2); }}>
                                 Matches in Progress
                             </button>
                         </Link>
                         <Link to="/MatchBoard">
-                            <button onClick={() => { submit(3); }}>
+                            <button type="button" onClick={() => { submit(3); }}>
                                 Completed Matches
                             </button>
                         </Link>
                         <Link to="/MatchBoard">
-                            <button onClick={() => { submit(6); }}>
+                            <button type="button" onClick={() => { submit(6); }}>
                                 Ladder Matchmaking
                             </button>
                         </Link>
-                    </label>
+                    </div>
                 </form>
             </div>
         </>

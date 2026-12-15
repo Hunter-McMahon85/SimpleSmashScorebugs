@@ -16,7 +16,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/scoreboard" element={<Scoreboard />} />
+      <Route path="/scorebug" element={<Scoreboard />} />
       <Route path="/tutorials" element={<HowToUse />} />
       <Route path="/about" element={<About />} />
       <Route path="/controller" element={<Controller />} />

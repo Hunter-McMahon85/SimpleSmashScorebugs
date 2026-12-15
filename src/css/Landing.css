@@ -199,6 +199,231 @@ h2 {
   background-color: #0056b3;
 }
 
+.landing-intro {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  line-height: 1.65;
+}
+
+.landing-intro a {
+  color: #0056b3;
+  font-weight: 700;
+}
+
+.utility-card {
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.scorebug-card {
+  background: linear-gradient(135deg, #ffffff 0%, #eaf8ff 100%);
+}
+
+.ladderboard-card {
+  background: linear-gradient(135deg, #f8fbff 0%, #d9ecff 100%);
+}
+
+.utility-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.utility-heading h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.35rem;
+}
+
+.utility-kicker {
+  color: #5b6473;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.utility-card > p {
+  color: #3f4a5a;
+  line-height: 1.6;
+}
+
+.scorebug-app-button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 100%;
+  min-height: 82px;
+  margin-top: 18px;
+  padding: 16px 58px 16px 20px;
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  background: #1677ff;
+  color: #ffffff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 #0f172a;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, filter 160ms ease;
+}
+
+.scorebug-app-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #0f172a;
+  background: linear-gradient(135deg, #1677ff 0%, #7648d8 100%);
+  filter: brightness(1.06);
+}
+
+.scorebug-app-button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 4px;
+}
+
+.scorebug-app-button-label {
+  display: grid;
+  grid-column: 1;
+  gap: 4px;
+}
+
+.scorebug-app-button-label > span:first-child {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.scorebug-app-button-detail {
+  font-size: 0.78rem;
+  opacity: 0.82;
+}
+
+.scorebug-app-button-arrow {
+  position: absolute;
+  right: 20px;
+  font-size: 1.8rem;
+  transition: transform 160ms ease;
+}
+
+.scorebug-app-button:hover .scorebug-app-button-arrow {
+  transform: translateX(5px);
+}
+
+.ladderboard-config {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #b6c7dc;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.ladderboard-login {
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.ladderboard-login:hover {
+  background: #334155;
+  transform: translateY(-1px);
+}
+
+.ladderboard-form {
+  display: grid;
+  gap: 16px;
+}
+
+.ladderboard-field {
+  display: grid;
+  gap: 8px;
+  color: #1e293b;
+  font-weight: 800;
+}
+
+.ladderboard-field input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.ladderboard-field input:focus {
+  border-color: #1677ff;
+  outline: 3px solid rgba(22, 119, 255, 0.18);
+}
+
+.ladderboard-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ladderboard-actions a {
+  text-decoration: none;
+}
+
+.ladderboard-actions button {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #93a9c2;
+  border-radius: 8px;
+  background: #edf5ff;
+  color: #15304f;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.ladderboard-actions button:hover {
+  border-color: #1677ff;
+  background: #1677ff;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ladderboard-actions button:focus-visible,
+.ladderboard-login:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .InstructionContent {
+    margin: 0 5%;
+  }
+
+  .utility-card {
+    padding: 18px;
+  }
+
+  .scorebug-app-button {
+    min-height: 74px;
+  }
+
+  .ladderboard-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ttitle {
   align-self: center;
   justify-self: center;
